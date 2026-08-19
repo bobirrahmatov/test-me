@@ -8,26 +8,31 @@
  *   cmr-projects.js  (this file)
  *   cmr-projectsHTMLPage.js
  *
- * Data: cmr_projects.json (local file, then Confluence attachment on page 2740868871)
+ * Data: Confluence attachment cmr_projects.json on page 2740868871.
+ * Reads the file by name; writes via cached attachmentId /data (same as tech-jira).
  */
 (function () {
   "use strict";
 
+  var CONFLUENCE_BASE = "https://cedt-confluence.net/confluence";
   var CONFLUENCE_PAGE_ID = "2740868871";
   var DATA_FILENAME = "cmr_projects.json";
   var CONFLUENCE_DOWNLOAD =
-    "https://cedt-confluence.net/confluence/download/attachments/" +
+    CONFLUENCE_BASE +
+    "/download/attachments/" +
     CONFLUENCE_PAGE_ID +
     "/" +
     DATA_FILENAME +
     "?api=v2";
   var CONFLUENCE_ATTACH_LIST =
-    "https://cedt-confluence.net/confluence/rest/api/content/" +
+    CONFLUENCE_BASE +
+    "/rest/api/content/" +
     CONFLUENCE_PAGE_ID +
     "/child/attachment?filename=" +
     DATA_FILENAME;
+  var CONFLUENCE_ATTACH =
+    CONFLUENCE_BASE + "/rest/api/content/" + CONFLUENCE_PAGE_ID + "/child/attachment";
 
-  var EMBEDDED_PROJECTS = [{"id":"cmr-001","itemId":"CMR-101","workType":"Project","name":"PAL Covenants Dashboard","description":"End-to-end Covenant Monitoring dashboard for Portfolio Analytics Lending — past due, waived, and deleted covenants with regional drill-down.","status":"In Progress","priority":"High","region":"NAM","category":"Dashboard","owner":"Bob Rahmatov","requestor":"Anne Chen","team":"Reporting","cadence":null,"startDate":"2026-01-15","targetDate":"2026-06-30","closeDate":null,"percentComplete":68,"jiraKey":"WCM-4101","notes":"ApexCharts + Confluence HTML macro. CSS compiled without Tailwind CDN.","milestones":[{"name":"Kickoff & requirements","date":"2026-01-22","status":"Done"},{"name":"Data model + Excel ingest","date":"2026-03-10","status":"Done"},{"name":"Dashboard UAT","date":"2026-05-20","status":"In Progress"},{"name":"Go-live on Confluence","date":"2026-06-30","status":"Pending"}],"updates":[{"date":"2026-01-22","author":"Bob Rahmatov","text":"Kickoff complete. Scope locked to Past Due / Waived / Deleted views."},{"date":"2026-03-12","author":"Bob Rahmatov","text":"Excel ingest live. Regional summary tables wired."},{"date":"2026-08-01","author":"Anne Chen","text":"UAT feedback: add aging by region and PNG export."}],"createdAt":"2026-01-15T09:00:00Z","updatedAt":"2026-08-01T14:20:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-002","itemId":"CMR-102","workType":"Project","name":"PAL ETL Refresh","description":"Rebuild PAL ETL so monthly lending extracts land cleanly for dashboards and covenant monitoring.","status":"UAT","priority":"High","region":"NAM","category":"ETL","owner":"Michael Chen","requestor":"Anne Chen","team":"Reporting","cadence":null,"startDate":"2026-02-01","targetDate":"2026-08-15","closeDate":null,"percentComplete":85,"jiraKey":"WCM-4102","notes":"UAT with sample July 2026 extract.","milestones":[{"name":"Source mapping","date":"2026-02-20","status":"Done"},{"name":"Pipeline build","date":"2026-06-01","status":"Done"},{"name":"UAT sign-off","date":"2026-08-15","status":"In Progress"}],"updates":[{"date":"2026-06-02","author":"Michael Chen","text":"Pipeline in UAT. Reconciling NAM vs EMEA balances."},{"date":"2026-08-10","author":"Anne Chen","text":"Two residual mapping issues on LATAM NPL flags."}],"createdAt":"2026-02-01T10:00:00Z","updatedAt":"2026-08-10T11:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-003","itemId":"CMR-103","workType":"BAU","name":"Monthly Credit Risk Pack","description":"Recurring monthly credit risk pack for Head of WCM — limits, utilisation, past due, and watchlist.","status":"Completed","priority":"Medium","region":"NAM","category":"Management","owner":"Sarah Johnson","requestor":"Head of WCM","team":"Reporting","cadence":"Monthly","startDate":"2025-01-01","targetDate":"2026-08-05","closeDate":"2026-08-04","percentComplete":100,"jiraKey":"WCM-2203","notes":"August 2026 pack delivered.","milestones":[{"name":"Data cut","date":"2026-08-02","status":"Done"},{"name":"QC","date":"2026-08-03","status":"Done"},{"name":"Distribution","date":"2026-08-04","status":"Done"}],"updates":[{"date":"2026-08-04","author":"Sarah Johnson","text":"August pack circulated to WCM leadership."}],"createdAt":"2025-01-01T08:00:00Z","updatedAt":"2026-08-04T16:00:00Z","frequency":"Monthly","criticalReport":"Yes","regulatoryReport":"No"},{"id":"cmr-004","itemId":"CMR-104","workType":"BAU","name":"Weekly Pipeline Report","description":"Weekly origination pipeline by region, product, and stage for EMEA coverage.","status":"In Progress","priority":"Low","region":"EMEA","category":"Management","owner":"Emma Williams","requestor":"EMEA Coverage","team":"Reporting","cadence":"Weekly","startDate":"2025-06-01","targetDate":"2026-08-18","closeDate":null,"percentComplete":40,"jiraKey":"WCM-2204","notes":"Current cycle in QC.","milestones":[{"name":"Extract","date":"2026-08-17","status":"Done"},{"name":"QC + send","date":"2026-08-18","status":"In Progress"}],"updates":[{"date":"2026-08-17","author":"Emma Williams","text":"Extract loaded. Checking UK vs DACH split."}],"createdAt":"2025-06-01T08:00:00Z","updatedAt":"2026-08-17T09:30:00Z","frequency":"Weekly","criticalReport":"No","regulatoryReport":"No"},{"id":"cmr-005","itemId":"CMR-105","workType":"Project","name":"CCAR Regulatory Submission Pack","description":"Build automated CCAR credit pack: PD/LGD overlays, concentration, and board appendix.","status":"Scoping","priority":"Urgent","region":"NAM","category":"Regulatory","owner":"Bob Rahmatov","requestor":"Risk Regulatory","team":"Reporting","cadence":null,"startDate":"2026-07-01","targetDate":"2026-11-15","closeDate":null,"percentComplete":18,"jiraKey":"WCM-4105","notes":"Waiting on final template from Regulatory.","milestones":[{"name":"Template lock","date":"2026-08-31","status":"In Progress"},{"name":"Build","date":"2026-10-15","status":"Pending"},{"name":"Submission dry-run","date":"2026-11-15","status":"Pending"}],"updates":[{"date":"2026-07-08","author":"Bob Rahmatov","text":"Scoping workshop held. Open questions on overlay ownership."}],"createdAt":"2026-07-01T09:00:00Z","updatedAt":"2026-07-08T15:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-006","itemId":"CMR-106","workType":"Project","name":"APAC Limit Utilisation Dashboard","description":"Interactive utilisation dashboard for APAC facilities with early-warning thresholds.","status":"Intake","priority":"High","region":"APAC","category":"Dashboard","owner":"Lisa Anderson","requestor":"APAC Credit","team":"Reporting","cadence":null,"startDate":"2026-08-10","targetDate":"2026-12-15","closeDate":null,"percentComplete":5,"jiraKey":"WCM-4106","notes":"Intake form received. Awaiting data owner sign-off.","milestones":[{"name":"Intake approval","date":"2026-08-25","status":"In Progress"},{"name":"MVP dashboard","date":"2026-11-01","status":"Pending"},{"name":"Go-live","date":"2026-12-15","status":"Pending"}],"updates":[{"date":"2026-08-10","author":"Lisa Anderson","text":"Request logged. Scheduling intake call with APAC Credit."}],"createdAt":"2026-08-10T08:00:00Z","updatedAt":"2026-08-10T08:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-007","itemId":"CMR-107","workType":"BAU","name":"MCA Control Reports","description":"Recurring MCA deliverable and dependency reports for EMEA control testing.","status":"On Hold","priority":"Medium","region":"EMEA","category":"Control & Monitoring","owner":"James Wilson","requestor":"MCA Office","team":"Reporting","cadence":"Bi-quarterly","startDate":"2025-03-01","targetDate":"2026-09-01","closeDate":null,"percentComplete":35,"jiraKey":"WCM-2207","notes":"On hold pending MCA taxonomy refresh.","milestones":[{"name":"Taxonomy refresh","date":"2026-09-01","status":"Pending"}],"updates":[{"date":"2026-07-20","author":"James Wilson","text":"Paused until new MCA control IDs are published."}],"createdAt":"2025-03-01T08:00:00Z","updatedAt":"2026-07-20T12:00:00Z","frequency":"Bi-quarterly","criticalReport":"Yes","regulatoryReport":"Yes"},{"id":"cmr-008","itemId":"CMR-108","workType":"BAU","name":"LATAM NPL Trend Report","description":"Monthly NPL and past-due trend for LATAM book with vintage view.","status":"Completed","priority":"Low","region":"LATAM","category":"Management","owner":"David Brown","requestor":"LATAM Credit","team":"Reporting","cadence":"Twice a month","startDate":"2025-04-01","targetDate":"2026-08-08","closeDate":"2026-08-07","percentComplete":100,"jiraKey":"WCM-2208","notes":"August cycle complete.","milestones":[{"name":"August distribution","date":"2026-08-07","status":"Done"}],"updates":[{"date":"2026-08-07","author":"David Brown","text":"Pack sent. NPL up 12bps MoM in Brazil."}],"createdAt":"2025-04-01T08:00:00Z","updatedAt":"2026-08-07T17:00:00Z","frequency":"Twice a month","criticalReport":"No","regulatoryReport":"No"},{"id":"cmr-009","itemId":"CMR-109","workType":"Project","name":"Wealth Concentration Monitor","description":"Single-name and sector concentration monitor for Wealth Credit, with board-ready heatmap.","status":"In Progress","priority":"High","region":"NAM","category":"Dashboard","owner":"Bob Rahmatov","requestor":"Head of Wealth","team":"Reporting","cadence":null,"startDate":"2026-03-01","targetDate":"2026-09-30","closeDate":null,"percentComplete":52,"jiraKey":"WCM-4109","notes":"Heatmap prototype in review.","milestones":[{"name":"Data dictionary","date":"2026-03-31","status":"Done"},{"name":"Heatmap MVP","date":"2026-07-15","status":"Done"},{"name":"Board pack integration","date":"2026-09-30","status":"In Progress"}],"updates":[{"date":"2026-07-16","author":"Bob Rahmatov","text":"MVP heatmap shared. Feedback: add country drill-down."}],"createdAt":"2026-03-01T09:00:00Z","updatedAt":"2026-07-16T10:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-010","itemId":"CMR-110","workType":"Project","name":"Covenant Breach Alerting","description":"Automated alerting when covenants breach or age past SLA, feeding the PAL dashboard.","status":"UAT","priority":"Urgent","region":"NAM","category":"Control & Monitoring","owner":"Michael Chen","requestor":"Anne Chen","team":"Reporting","cadence":null,"startDate":"2026-04-01","targetDate":"2026-08-20","closeDate":null,"percentComplete":90,"jiraKey":"WCM-4110","notes":"UAT with live July file. One false-positive on waived items.","milestones":[{"name":"Rules engine","date":"2026-05-30","status":"Done"},{"name":"UAT","date":"2026-08-20","status":"In Progress"},{"name":"Production alerts","date":"2026-08-31","status":"Pending"}],"updates":[{"date":"2026-08-12","author":"Michael Chen","text":"False positives on waived covenants — filter added, retesting."}],"createdAt":"2026-04-01T09:00:00Z","updatedAt":"2026-08-12T13:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-011","itemId":"CMR-111","workType":"BAU","name":"Daily Limit Exception Report","description":"Daily exceptions vs approved limits for NAM trading and lending desks.","status":"Completed","priority":"High","region":"NAM","category":"Control & Monitoring","owner":"Sarah Johnson","requestor":"NAM Credit Ops","team":"Reporting","cadence":"Daily","startDate":"2024-11-01","targetDate":"2026-08-17","closeDate":"2026-08-17","percentComplete":100,"jiraKey":"WCM-2211","notes":"Stable BAU. Today's run complete.","milestones":[{"name":"Today's run","date":"2026-08-17","status":"Done"}],"updates":[{"date":"2026-08-17","author":"Sarah Johnson","text":"Zero exceptions above 5% utilisation breach."}],"createdAt":"2024-11-01T08:00:00Z","updatedAt":"2026-08-17T07:15:00Z","frequency":"Daily","criticalReport":"Yes","regulatoryReport":"No"},{"id":"cmr-012","itemId":"CMR-112","workType":"Project","name":"EMEA Early Warning System","description":"Early-warning scorecard for EMEA names using PD movement, overdue, and covenant signals.","status":"Scoping","priority":"High","region":"EMEA","category":"Dashboard","owner":"Emma Williams","requestor":"EMEA Credit","team":"Reporting","cadence":null,"startDate":"2026-06-15","targetDate":"2026-12-01","closeDate":null,"percentComplete":22,"jiraKey":"WCM-4112","notes":"Scorecard weights under discussion.","milestones":[{"name":"Factor list","date":"2026-08-31","status":"In Progress"},{"name":"Pilot book","date":"2026-10-15","status":"Pending"},{"name":"Go-live","date":"2026-12-01","status":"Pending"}],"updates":[{"date":"2026-06-20","author":"Emma Williams","text":"Scoping with EMEA Credit. Need PD overlay owner."}],"createdAt":"2026-06-15T09:00:00Z","updatedAt":"2026-06-20T11:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-013","itemId":"CMR-113","workType":"BAU","name":"Quarterly Board Pack","description":"Quarterly Wealth Credit board pack: portfolio, covenants, NPL, and concentration.","status":"In Progress","priority":"Medium","region":"NAM","category":"Management","owner":"Bob Rahmatov","requestor":"Head of Wealth","team":"Reporting","cadence":"Quarterly","startDate":"2026-07-01","targetDate":"2026-09-10","closeDate":null,"percentComplete":30,"jiraKey":"WCM-2213","notes":"Q3 2026 pack in build.","milestones":[{"name":"Data freeze","date":"2026-09-02","status":"Pending"},{"name":"Board circulation","date":"2026-09-10","status":"Pending"}],"updates":[{"date":"2026-08-05","author":"Bob Rahmatov","text":"Skeleton slides ready. Waiting on Q3 freeze."}],"createdAt":"2026-07-01T08:00:00Z","updatedAt":"2026-08-05T09:00:00Z","frequency":"Quarterly","criticalReport":"Yes","regulatoryReport":"Yes"},{"id":"cmr-014","itemId":"CMR-114","workType":"Project","name":"Collateral Coverage Dashboard","description":"APAC collateral coverage vs exposure with haircut sensitivity.","status":"Intake","priority":"Medium","region":"APAC","category":"Dashboard","owner":"Lisa Anderson","requestor":"APAC Credit Ops","team":"Reporting","cadence":null,"startDate":"2026-08-12","targetDate":"2027-01-31","closeDate":null,"percentComplete":8,"jiraKey":"WCM-4114","notes":"Need collateral data owner from Ops.","milestones":[{"name":"Data access","date":"2026-09-15","status":"In Progress"},{"name":"MVP","date":"2026-12-15","status":"Pending"}],"updates":[{"date":"2026-08-12","author":"Lisa Anderson","text":"Intake logged. Data access request raised."}],"createdAt":"2026-08-12T08:00:00Z","updatedAt":"2026-08-12T08:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-015","itemId":"CMR-115","workType":"BAU","name":"Past Due Aging Report","description":"LATAM past-due aging buckets with collector comments.","status":"Completed","priority":"Medium","region":"LATAM","category":"Control & Monitoring","owner":"David Brown","requestor":"LATAM Collections","team":"Reporting","cadence":"Weekly","startDate":"2025-02-01","targetDate":"2026-08-14","closeDate":"2026-08-14","percentComplete":100,"jiraKey":"WCM-2215","notes":"Last weekly cycle delivered.","milestones":[{"name":"Weekly send","date":"2026-08-14","status":"Done"}],"updates":[{"date":"2026-08-14","author":"David Brown","text":"Aging pack sent. 90+ bucket stable."}],"createdAt":"2025-02-01T08:00:00Z","updatedAt":"2026-08-14T18:00:00Z","frequency":"Weekly","criticalReport":"Yes","regulatoryReport":"No"},{"id":"cmr-016","itemId":"CMR-116","workType":"Project","name":"PAL Methodology Wiki","description":"Business-friendly methodology pages for PAL dashboard metrics, published to Confluence.","status":"On Hold","priority":"Low","region":"NAM","category":"Ad-hoc","owner":"Bob Rahmatov","requestor":"Anne Chen","team":"Reporting","cadence":null,"startDate":"2026-05-01","targetDate":"2026-07-31","closeDate":null,"percentComplete":45,"jiraKey":"WCM-4116","notes":"On hold — dashboard delivery taking priority.","milestones":[{"name":"Draft pages","date":"2026-06-15","status":"Done"},{"name":"Business review","date":"2026-07-31","status":"Pending"}],"updates":[{"date":"2026-07-05","author":"Bob Rahmatov","text":"Paused until Covenants dashboard UAT closes."}],"createdAt":"2026-05-01T09:00:00Z","updatedAt":"2026-07-05T10:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-017","itemId":"CMR-117","workType":"Project","name":"Stress Testing Automation","description":"Automate mild/severe stress overlays for the Wealth Credit book and feed board pack.","status":"In Progress","priority":"Urgent","region":"NAM","category":"Regulatory","owner":"Michael Chen","requestor":"Risk Regulatory","team":"Reporting","cadence":null,"startDate":"2026-02-15","targetDate":"2026-08-10","closeDate":null,"percentComplete":72,"jiraKey":"WCM-4117","notes":"Target date slipped — treating as overdue until new date agreed.","milestones":[{"name":"Scenario library","date":"2026-04-01","status":"Done"},{"name":"Engine","date":"2026-07-01","status":"Done"},{"name":"UAT","date":"2026-08-10","status":"In Progress"}],"updates":[{"date":"2026-08-11","author":"Michael Chen","text":"UAT delayed by overlay file from Regulatory. Flagged overdue."}],"createdAt":"2026-02-15T09:00:00Z","updatedAt":"2026-08-11T16:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-018","itemId":"CMR-118","workType":"BAU","name":"Weekly Watchlist Report","description":"EMEA weekly watchlist movements, new entries, and exits.","status":"In Progress","priority":"Medium","region":"EMEA","category":"Control & Monitoring","owner":"James Wilson","requestor":"EMEA Credit","team":"Reporting","cadence":"Weekly","startDate":"2025-01-15","targetDate":"2026-08-19","closeDate":null,"percentComplete":55,"jiraKey":"WCM-2218","notes":"This week's cycle in progress.","milestones":[{"name":"Extract","date":"2026-08-18","status":"Pending"},{"name":"Send","date":"2026-08-19","status":"Pending"}],"updates":[{"date":"2026-08-16","author":"James Wilson","text":"Two new names expected from coverage this week."}],"createdAt":"2025-01-15T08:00:00Z","updatedAt":"2026-08-16T09:00:00Z","frequency":"Weekly","criticalReport":"Yes","regulatoryReport":"No"},{"id":"cmr-019","itemId":"CMR-119","workType":"Project","name":"Data Quality Scorecard","description":"Scorecard of PAL source-data quality: completeness, timeliness, recon breaks.","status":"UAT","priority":"High","region":"NAM","category":"ETL","owner":"Sarah Johnson","requestor":"Anne Chen","team":"Reporting","cadence":null,"startDate":"2026-03-15","targetDate":"2026-09-01","closeDate":null,"percentComplete":78,"jiraKey":"WCM-4119","notes":"UAT with Data Ops.","milestones":[{"name":"KPI dictionary","date":"2026-04-15","status":"Done"},{"name":"Scorecard build","date":"2026-07-01","status":"Done"},{"name":"UAT sign-off","date":"2026-09-01","status":"In Progress"}],"updates":[{"date":"2026-08-08","author":"Sarah Johnson","text":"UAT started. Completeness KPI agreed; recon KPI still debated."}],"createdAt":"2026-03-15T09:00:00Z","updatedAt":"2026-08-08T14:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-020","itemId":"CMR-120","workType":"BAU","name":"Legacy Access Entitlement Report","description":"Retired BAU report of legacy system access. Replaced by IAM dashboard.","status":"Cancelled","priority":"Low","region":"NAM","category":"Ad-hoc","owner":"David Brown","requestor":"IT Risk","team":"Reporting","cadence":"Ad hoc","startDate":"2024-06-01","targetDate":"2026-03-31","closeDate":"2026-03-15","percentComplete":0,"jiraKey":"WCM-2220","notes":"Retired entitlement report. Keep on the register for audit trail; IAM dashboard is now source of truth.","milestones":[{"name":"Handover to IAM","date":"2026-03-15","status":"Done"}],"updates":[{"date":"2026-03-15","author":"David Brown","text":"Report retired. IAM dashboard is source of truth."}],"createdAt":"2024-06-01T08:00:00Z","updatedAt":"2026-03-15T12:00:00Z","frequency":"Ad hoc","criticalReport":"No","regulatoryReport":"Yes"},{"id":"cmr-021","itemId":"CMR-121","workType":"Project","name":"Global Limit Hierarchy Rebuild","description":"Rebuild global vs regional vs name-level limit hierarchy used across PAL reports.","status":"Scoping","priority":"Urgent","region":"Global","category":"ETL","owner":"Bob Rahmatov","requestor":"Head of WCM","team":"Reporting","cadence":null,"startDate":"2026-08-01","targetDate":"2026-10-31","closeDate":null,"percentComplete":12,"jiraKey":"WCM-4121","notes":"Cross-region dependency. Needs NAM + EMEA data owners.","milestones":[{"name":"As-is mapping","date":"2026-08-31","status":"In Progress"},{"name":"Target model","date":"2026-09-30","status":"Pending"},{"name":"Cutover","date":"2026-10-31","status":"Pending"}],"updates":[{"date":"2026-08-05","author":"Bob Rahmatov","text":"Kickoff with WCM. As-is limit tree is inconsistent across regions."}],"createdAt":"2026-08-01T09:00:00Z","updatedAt":"2026-08-05T11:00:00Z","frequency":"","criticalReport":"","regulatoryReport":""},{"id":"cmr-022","itemId":"CMR-122","workType":"BAU","name":"Monthly FTE Hours Inventory","description":"BAU hours inventory by report category and region (hours / 160 FTE).","status":"Completed","priority":"Low","region":"Global","category":"Management","owner":"Lisa Anderson","requestor":"LPTM Leadership","team":"Reporting","cadence":"Yearly","startDate":"2025-09-01","targetDate":"2026-08-06","closeDate":"2026-08-06","percentComplete":100,"jiraKey":"WCM-2222","notes":"Feeds Reports Inventory summary.","milestones":[{"name":"August inventory","date":"2026-08-06","status":"Done"}],"updates":[{"date":"2026-08-06","author":"Lisa Anderson","text":"August FTE inventory posted to Reports Inventory page."}],"createdAt":"2025-09-01T08:00:00Z","updatedAt":"2026-08-06T15:00:00Z","frequency":"Yearly","criticalReport":"No","regulatoryReport":"No"},{"id":"cmr-023","itemId":"CMR-123","workType":"BAU","name":"PRA FRTB Q&A pack","description":"One-off Q&A pack for PRA on FRTB implementation and NAM/EMEA overlap.","status":"In Progress","priority":"Urgent","region":"EMEA","category":"Regulatory","owner":"Bob Rahmatov","requestor":"Risk Regulatory","team":"Reporting","cadence":"Ad hoc","frequency":"Ad hoc","criticalReport":"Yes","regulatoryReport":"Yes","startDate":"2026-08-04","targetDate":"2026-08-22","closeDate":null,"percentComplete":45,"jiraKey":"WCM-2223","notes":"Scope locked to 12 questions. Waiting on overlay evidence from Market Risk.","milestones":[{"name":"Question list locked","date":"2026-08-06","status":"Done"},{"name":"Draft pack","date":"2026-08-18","status":"In Progress"},{"name":"Submit to Regulatory","date":"2026-08-22","status":"Pending"}],"updates":[{"date":"2026-08-06","author":"Bob Rahmatov","text":"PRA question list agreed. Two items need NAM data."}],"createdAt":"2026-08-04T09:00:00Z","updatedAt":"2026-08-12T11:00:00Z"},{"id":"cmr-024","itemId":"CMR-124","workType":"BAU","name":"LATAM concentration deep-dive","description":"One-off name and sector concentration pack for LATAM Credit committee.","status":"UAT","priority":"High","region":"LATAM","category":"Ad-hoc","owner":"David Brown","requestor":"LATAM Credit","team":"Reporting","cadence":"Ad hoc","frequency":"Ad hoc","criticalReport":"No","regulatoryReport":"No","startDate":"2026-08-08","targetDate":"2026-08-21","closeDate":null,"percentComplete":70,"jiraKey":"WCM-2224","notes":"Committee wants Brazil vs Mexico split and a single-name heatmap. Draft in review.","milestones":[{"name":"Extract","date":"2026-08-10","status":"Done"},{"name":"Committee pack","date":"2026-08-21","status":"In Progress"}],"updates":[{"date":"2026-08-11","author":"David Brown","text":"Extract complete. Heatmap prototype shared."}],"createdAt":"2026-08-08T08:00:00Z","updatedAt":"2026-08-11T16:00:00Z"}];
   var STATUSES = [
     "Intake",
     "Scoping",
@@ -2356,73 +2361,97 @@
     else renderSummary();
   }
 
-  async function fetchItems() {
-    var urls = [];
-    if (isLocalHost()) {
-      urls.push("cmr_projects.json");
-      urls.push("./cmr_projects.json");
-    }
-    urls.push(CONFLUENCE_DOWNLOAD);
-    if (!isLocalHost()) {
-      urls.push("cmr_projects.json");
-    }
-    var lastError = null;
-    for (var i = 0; i < urls.length; i++) {
-      try {
-        var res = await fetch(urls[i], { cache: "no-store" });
-        if (!res.ok) continue;
-        var data = await res.json();
-        if (data && Array.isArray(data.projects)) return normalizeItems(data.projects);
-        if (Array.isArray(data)) return normalizeItems(data);
-      } catch (err) {
-        lastError = err;
+  function parseItemsPayload(data) {
+    if (!data) return [];
+    if (Array.isArray(data)) return normalizeItems(data);
+    if (Array.isArray(data.projects)) return normalizeItems(data.projects);
+    if (Array.isArray(data.items)) return normalizeItems(data.items);
+    if (Array.isArray(data.reports)) return normalizeItems(data.reports);
+    console.warn("[CMR] Unexpected cmr_projects.json format");
+    return [];
+  }
+
+  function buildSaveForm() {
+    var formData = new FormData();
+    var blob = new Blob([JSON.stringify({ projects: items })], { type: "application/json" });
+    formData.append("file", blob, DATA_FILENAME);
+    formData.append("minorEdit", "true");
+    formData.append("comment", "CMR projects update");
+    return formData;
+  }
+
+  async function resolveAttachmentId() {
+    if (cachedAttachmentId) return cachedAttachmentId;
+    try {
+      var r = await fetch(CONFLUENCE_ATTACH_LIST);
+      if (!r.ok) return null;
+      var d = await r.json();
+      if (d.results && d.results[0] && d.results[0].id) {
+        cachedAttachmentId = d.results[0].id;
+        return cachedAttachmentId;
       }
-    }
-    if (lastError) console.warn("[CMR] fetch fallback", lastError);
-    if (EMBEDDED_PROJECTS && EMBEDDED_PROJECTS.length) {
-      return normalizeItems(JSON.parse(JSON.stringify(EMBEDDED_PROJECTS)));
-    }
+    } catch (e) {}
     return null;
+  }
+
+  function cacheIdFromResponse(payload) {
+    if (!payload) return;
+    var id = (payload.results && payload.results[0] && payload.results[0].id) || payload.id;
+    if (id) cachedAttachmentId = id;
+  }
+
+  async function fetchItems() {
+    try {
+      await resolveAttachmentId();
+      var response = await fetch(CONFLUENCE_DOWNLOAD, { cache: "no-store" });
+      if (!response.ok) {
+        if (response.status === 404) {
+          console.info("[CMR] cmr_projects.json not found (404) — empty list");
+        } else {
+          console.warn("[CMR] Could not fetch cmr_projects.json:", response.status, response.statusText);
+        }
+        return [];
+      }
+      return parseItemsPayload(await response.json());
+    } catch (error) {
+      console.error("[CMR] fetch error (network):", error);
+      return null;
+    }
+  }
+
+  async function postAttachment(endpoint, formData) {
+    return fetch(endpoint, {
+      method: "POST",
+      headers: { "X-Atlassian-Token": "no-check" },
+      body: formData,
+    });
   }
 
   async function saveItems() {
     try {
-      if (!cachedAttachmentId) {
-        try {
-          var r = await fetch(CONFLUENCE_ATTACH_LIST);
-          if (r.ok) {
-            var d = await r.json();
-            if (d.results && d.results[0] && d.results[0].id) cachedAttachmentId = d.results[0].id;
-          }
-        } catch (e) {}
-      }
-      var formData = new FormData();
-      var blob = new Blob([JSON.stringify({ projects: items }, null, 2)], {
-        type: "application/json",
-      });
-      formData.append("file", blob, DATA_FILENAME);
+      await resolveAttachmentId();
       var endpoint = cachedAttachmentId
-        ? "https://cedt-confluence.net/confluence/rest/api/content/" +
-          CONFLUENCE_PAGE_ID +
-          "/child/attachment/" +
-          cachedAttachmentId +
-          "/data"
-        : "https://cedt-confluence.net/confluence/rest/api/content/" +
-          CONFLUENCE_PAGE_ID +
-          "/child/attachment";
-      var response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "X-Atlassian-Token": "no-check" },
-        body: formData,
-      });
+        ? CONFLUENCE_ATTACH + "/" + cachedAttachmentId + "/data"
+        : CONFLUENCE_ATTACH;
+      var response = await postAttachment(endpoint, buildSaveForm());
+
+      if (!response.ok && cachedAttachmentId && (response.status === 404 || response.status === 409)) {
+        cachedAttachmentId = null;
+        await resolveAttachmentId();
+        endpoint = cachedAttachmentId
+          ? CONFLUENCE_ATTACH + "/" + cachedAttachmentId + "/data"
+          : CONFLUENCE_ATTACH;
+        response = await postAttachment(endpoint, buildSaveForm());
+      }
+
       if (!response.ok) {
         if (isLocalHost()) return true;
-        throw new Error("Save failed: " + response.status);
+        throw new Error("Failed to save items: " + response.status + " " + response.statusText);
       }
+
       if (!cachedAttachmentId) {
         try {
-          var saved = await response.json();
-          cachedAttachmentId = (saved.results && saved.results[0] && saved.results[0].id) || saved.id;
+          cacheIdFromResponse(await response.json());
         } catch (e) {}
       }
       return true;
@@ -3227,7 +3256,7 @@
     }
 
     var fetched = await fetchItems();
-    if (fetched && fetched.length) items = fetched;
+    if (fetched !== null) items = fetched;
     populateOwnerFilter();
     renderAll();
     if (items.length) showInfoToast("Loaded " + items.length + " CMR items");
